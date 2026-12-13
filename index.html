@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skiles: Origin Story of a Campus Villain</title>
+  <meta name="description" content="A digital exhibit tracing the Skiles Classroom Building at Georgia Tech from its 1956 announcement to its uncertain future, through six archival objects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/modal.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body class="page-exhibit">
+  <a class="skip-link" href="#timeline">Skip to timeline</a>
+
+  <!-- Fixed era background: two layers crossfade; .is-active is visible. -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__layer is-active" data-kind="archive"><img alt="" src="assets/figures/web/fig01.jpg"></div>
+    <div class="bg__layer" data-kind="archive"><img alt=""></div>
+    <div class="bg__scrim"></div>
+    <div class="bg__grain"></div>
+  </div>
+
+  <header class="site-header">
+    <a class="site-header__brand" href="index.html">Skiles</a>
+    <nav class="site-header__nav" aria-label="Primary">
+      <a href="index.html" aria-current="page">Exhibit</a>
+      <a href="map.html">Map</a>
+      <a href="index-of-objects.html">Index of Objects</a>
+      <a href="works-cited.html">Works Cited</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Landing / précis -->
+    <section class="intro" id="intro" aria-labelledby="intro-title">
+      <div class="intro__hero">
+        <p class="eyebrow" data-slot="course"></p>
+        <h1 class="intro__title" id="intro-title">
+          <span class="intro__title-main">Skiles</span>
+          <span class="intro__title-sub" data-slot="subtitle"></span>
+        </h1>
+        <p class="intro__byline" data-slot="authors"></p>
+        <a class="button button--primary" href="#timeline">Enter the timeline</a>
+      </div>
+      <div class="intro__precis ribbon">
+        <h2 class="section-label">Précis</h2>
+        <div class="prose" data-slot="precis"></div>
+      </div>
+    </section>
+
+    <!-- Timeline stage: fills the viewport over the era background -->
+    <section class="stage" id="timeline" aria-labelledby="stage-title">
+      <h2 class="visually-hidden" id="stage-title">Timeline, 1950 to 2030</h2>
+
+      <div class="stage__era">
+        <p class="stage__year" data-slot="year" aria-hidden="true">1950</p>
+        <p class="stage__era-name" data-slot="era-name"></p>
+        <p class="stage__credit" data-slot="era-credit"></p>
+      </div>
+
+      <!-- Appears when the dot rests on an artifact marker -->
+      <div class="marker-card" data-slot="marker-card" hidden>
+        <p class="marker-card__meta"><span data-slot="mc-num"></span> · <span data-slot="mc-year"></span> · <span data-slot="mc-phase"></span></p>
+        <h3 class="marker-card__title" data-slot="mc-title"></h3>
+        <p class="marker-card__maker" data-slot="mc-maker"></p>
+        <button class="button button--primary" type="button" data-action="open-current">View artifact</button>
+      </div>
+
+      <div class="timeline" data-slot="timeline">
+        <p class="timeline__hint" id="timeline-hint">Drag the dot through time, or use the arrow keys. Page Up / Page Down jumps between artifacts.</p>
+        <div class="timeline__track">
+          <div class="timeline__rail"></div>
+          <div class="timeline__progress"></div>
+          <ol class="timeline__decades" aria-hidden="true"></ol>
+          <ol class="timeline__ticks" aria-hidden="true"></ol>
+          <ol class="timeline__markers" aria-label="Artifacts"></ol>
+          <div class="timeline__dot" role="slider" tabindex="0"
+               aria-label="Year" aria-valuemin="1950" aria-valuemax="2030" aria-valuenow="1950"
+               aria-describedby="timeline-hint">
+            <span class="timeline__dot-label" aria-hidden="true">1950</span>
+          </div>
+        </div>
+        <div class="timeline__base brick" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="epilogue ribbon" id="epilogue" aria-labelledby="epilogue-title">
+      <h2 class="section-label" id="epilogue-title">Epilogue</h2>
+      <div class="prose" data-slot="epilogue"></div>
+      <p class="epilogue__links"><a href="index-of-objects.html">Browse all six objects</a> · <a href="works-cited.html">Works Cited</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer brick">
+    <p data-slot="footer"></p>
+  </footer>
+
+  <!-- Artifact pop-up; js/modal.js fills it -->
+  <dialog class="modal" id="artifact-modal" aria-labelledby="modal-title"></dialog>
+</body>
+</html>

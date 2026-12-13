@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Map · Skiles</title>
+  <meta name="description" content="Aerial photographs of the Skiles Classroom Building at Georgia Tech, year by year from 1950 to today.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/map.css">
+  <link rel="preload" as="image" href="assets/map/1949.webp" type="image/webp">
+  <script type="module" src="js/map.js"></script>
+</head>
+<body class="page-map">
+  <a class="skip-link" href="#map-slider">Skip to the year slider</a>
+
+  <header class="site-header">
+    <a class="site-header__brand" href="index.html">Skiles</a>
+    <nav class="site-header__nav" aria-label="Primary">
+      <a href="index.html">Exhibit</a>
+      <a href="map.html" aria-current="page">Map</a>
+      <a href="index-of-objects.html">Index of Objects</a>
+      <a href="works-cited.html">Works Cited</a>
+    </nav>
+  </header>
+
+  <main class="map" id="main">
+    <h1 class="visually-hidden">Skiles from above, 1950 to today</h1>
+
+    <section class="map__info" aria-labelledby="map-year">
+      <p class="eyebrow map__eyebrow">Skiles from above</p>
+      <p class="map__year" id="map-year" data-slot="year">1950</p>
+      <p class="map__caption" data-slot="caption"></p>
+      <p class="map__credit" data-slot="credit"></p>
+      <ul class="map__events" data-slot="events"></ul>
+    </section>
+
+    <div class="map__viewer" data-slot="viewer">
+      <div class="map__frame">
+        <img class="map__img is-active" data-layer src="assets/map/1949.webp" alt="" draggable="false" width="1600" height="900">
+        <img class="map__img" data-layer alt="" draggable="false" width="1600" height="900">
+        <div class="map__outline" data-slot="outline" aria-hidden="true">
+          <span class="map__outline-label" data-slot="outline-label">Skiles</span>
+        </div>
+      </div>
+      <div class="map__compare" data-slot="compare" hidden>
+        <div class="map__frame">
+          <img class="map__img is-active" data-slot="compare-img" alt="" draggable="false" width="1600" height="900">
+        </div>
+      </div>
+      <span class="map__side-label map__side-label--left" data-slot="compare-left" hidden></span>
+      <span class="map__side-label map__side-label--right" data-slot="compare-right" hidden></span>
+      <div class="map__divider" data-slot="divider" role="slider" tabindex="0" hidden
+           aria-label="Comparison divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <span class="map__divider-grip" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </div>
+      <div class="map__scrim" aria-hidden="true"></div>
+    </div>
+
+    <section class="map__panel" aria-label="Map timeline">
+      <div class="map__controls">
+        <button class="map__btn" type="button" data-action="prev" aria-label="Previous photo">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="map__btn map__btn--play" type="button" data-action="play" aria-label="Play through the years" aria-pressed="false">
+          <svg class="map__icon-play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+          <svg class="map__icon-pause" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+        </button>
+        <button class="map__btn" type="button" data-action="next" aria-label="Next photo">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="map__count" data-slot="count"></span>
+        <button class="map__toggle" type="button" data-action="compare" aria-pressed="false" data-slot="compare-btn">Compare with today</button>
+        <button class="map__toggle" type="button" data-action="outline" aria-pressed="true">Outline</button>
+      </div>
+
+      <div class="map__track" data-slot="track">
+        <ol class="map__pins" data-slot="pins" aria-label="Exhibit artifacts"></ol>
+        <div class="map__rail" aria-hidden="true"></div>
+        <div class="map__progress" aria-hidden="true"></div>
+        <div class="map__ticks" aria-hidden="true"></div>
+        <ol class="map__shots" data-slot="shots" aria-hidden="true"></ol>
+        <ol class="map__decades" data-slot="decades" aria-hidden="true"></ol>
+        <div class="map__thumb" id="map-slider" role="slider" tabindex="0"
+             aria-label="Year" aria-valuemin="1950" aria-valuemax="2026" aria-valuenow="1950"
+             aria-describedby="map-hint">
+          <span class="map__thumb-label" data-slot="thumb-label" aria-hidden="true">1950</span>
+        </div>
+      </div>
+      <p class="map__hint" id="map-hint">Drag the slider or swipe the photo. Arrow keys move a year; Page Up / Page Down jump between photos.</p>
+    </section>
+
+    <p class="visually-hidden" aria-live="polite" data-slot="status"></p>
+  </main>
+</body>
+</html>

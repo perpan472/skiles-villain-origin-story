@@ -1,0 +1,48 @@
+/* Skiles exhibit design tokens. Contrast ratios are on --paper (#F8ECD3) unless noted. */
+:root {
+  color-scheme: dark light;
+
+  /* Palette (required) */
+  --paper: #F8ECD3;
+  --brick: #903232;   /* 6.67:1 on paper; paper on brick 6.67:1 */
+  --ginkgo: #5C7B3B;  /* 4.12:1 on paper: DECORATIVE ONLY (fills, rules), never body text */
+  --clay: #806045;    /* 4.88:1 on paper: rules, track, large text */
+
+  /* Derived inks (text on paper) */
+  --ink: #1E1712;        /* 15.11:1 */
+  --ink-soft: #4A3A2E;   /* 9.26:1 secondary text */
+  --brick-ink: #7A2626;  /* 8.41:1 */
+  --clay-ink: #6B4F38;   /* 6.40:1 small secondary text */
+  --ginkgo-ink: #4A6430; /* 5.68:1 links and green text on paper */
+
+  /* Lights (text on dark imagery / ink grounds) */
+  --ginkgo-light: #B7CF8F; /* 10.4:1 on --ink */
+  --brick-light: #E58F86;  /* 7.25:1 on --ink */
+  --night: #14100C;
+  --plate: #2A1D16;        /* footer plate; paper on plate 13.94:1 */
+  --paper-80: rgb(248 236 211 / .8);
+  --rule: rgb(128 96 69 / .45);
+
+  /* Type */
+  --font-display: "Jost", "Futura", "Century Gothic", "Avenir Next", system-ui, sans-serif;
+  --font-body: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+
+  --step--1: clamp(.78rem, .76rem + .1vw, .85rem);
+  --step-0: clamp(1rem, .96rem + .2vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.1rem + .5vw, 1.45rem);
+  --step-2: clamp(1.45rem, 1.25rem + 1vw, 2rem);
+  --step-3: clamp(1.9rem, 1.5rem + 2vw, 3rem);
+  --step-4: clamp(2.6rem, 1.8rem + 4vw, 5rem);
+  --step-hero: clamp(4.5rem, 2rem + 16vw, 13rem);
+  --step-year: clamp(3.75rem, 1.5rem + 11vw, 12rem);
+  --track-wide: .16em;
+
+  /* Space and shape */
+  --gutter: max(16px, 4vw);
+  --measure: 68ch;
+  --radius: 2px;
+  --ring: 3px;
+  --bg-fade: 700ms;
+  --z-bg: -1;
+  --z-header: 50;
+}
